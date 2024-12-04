@@ -4,15 +4,15 @@
 
 Lors de l'investigation, les commandes **ping** vers **`google.com`** fonctionnent correctement, confirmant que la connectivité réseau externe et la résolution DNS externe sont opérationnelles. Cependant, le **ping** vers **`www.woodytoys.lab`** échoue.
 
-### Ping vers google.com (fonctionne) & Ping vers www.woodytoys.lab (échec)
+### Ping vers google.com (fonctionne)
 
 ![Ping google.com](https://github.com/user-attachments/assets/c911c499-070d-4029-bcd2-47727dd8cbf2)
 
-### De plus, la commande **`dig -x 192.168.0.5`** pour effectuer une recherche inverse échoue également.
+### Ping vers www.woodytoys.lab (échec)
 
 ![Ping www.woodytoys.lab](https://github.com/user-attachments/assets/1465e47a-3b07-44bb-bade-04aa0ca6a443)
 
-
+De plus, la commande **`dig -x 192.168.0.5`** pour effectuer une recherche inverse échoue également.
 
 ---
 
@@ -43,9 +43,20 @@ Le resolveur ne connaît pas le domaine **`www.woodytoys.lab`**, comme l'indique
 
 ---
 
+## Détermination du problème
+
+Les analyses précédentes montrent clairement que le resolveur DNS ne possède pas les informations nécessaires pour gérer les requêtes liées au domaine **`woodytoys.lab`**. Cela indique que :
+
+- Le resolveur n’a pas connaissance des zones DNS correspondantes.
+- Les zones DNS du domaine local (directe et inverse) ne sont pas configurées.
+
+Pour confirmer cela, il est nécessaire de vérifier la configuration du fichier **`named.conf`**.
+
+---
+
 ## Description du problème
 
-Le problème réside dans la configuration du resolveur DNS. Après avoir vérifié le fichier **`named.conf`**, il apparaît que les zones DNS (directe et inverse) ne sont pas annoncées, ce qui empêche le resolveur de connaître les informations relatives au domaine local **`woodytoys.lab`**.
+Après avoir examiné le fichier **`named.conf`**, il apparaît que les zones DNS (directe et inverse) ne sont pas annoncées, ce qui empêche le resolveur de connaître les informations relatives au domaine local **`woodytoys.lab`**.
 
 ### Configuration actuelle de `named.conf`
 
