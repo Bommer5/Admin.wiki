@@ -4,11 +4,11 @@
 
 Le problème rencontré dans l'infrastructure concerne la résolution des noms de domaine. Bien que la machine dispose d'une adresse IP valide, la résolution DNS échoue. J'ai d'abord vérifié la connectivité réseau en effectuant un **ping** vers l'adresse **`8.8.8.8`** (serveur DNS de Google), ce qui a fonctionné, confirmant que la connectivité réseau était présente. Cependant, un **ping** vers **`google.com`** a échoué, ce qui indique un problème avec la résolution des noms de domaine.
 
-### Ping vers 8.8.8.8 (fonctionne)
+### Adresse ip reçue
 
 ![Ping vers 8.8.8.8](https://github.com/user-attachments/assets/35dd7882-3a94-43f4-9004-0245b4a8a24f)
 
-### Ping vers google.com (échec)
+### Ping vers google.com (échec) & Ping vers 8.8.8.8 (fonctionne)
 
 ![Ping vers google.com](https://github.com/user-attachments/assets/27b650da-2533-4a61-8fa8-90e34ae0dc9d)
 
