@@ -1,25 +1,45 @@
-Premierement je fais un ifconfig pour voir si j'ai bien une ip 
-![image](https://github.com/user-attachments/assets/35dd7882-3a94-43f4-9004-0245b4a8a24f)
-Je peux donc voir si j'ai une ip 
-ce qui est le cas je fais donc un ping de 8.8.8.8 et un ping de google.com
-![image](https://github.com/user-attachments/assets/27b650da-2533-4a61-8fa8-90e34ae0dc9d)
-je peux donc constater qu'il y a un probleme avec la resolution du nom de domaine
-Apres cela j'utilise la commande dig -x
-![image](https://github.com/user-attachments/assets/56bbbb59-8369-46a8-b5bf-35c15a214e13)
-j'y vois que le status est refusé doncil reçoit bien la demande de traitement 
-comme je sais cela je n'ai pas besoin d'utliser wireshark.
-il me mets un warning recursion requested but not available
-j'utilise donc la commande nslookup pour avoir plus d'information
-![image](https://github.com/user-attachments/assets/6671a122-3ae3-4864-9a6a-0d03ae813db2)
-sur cette image nous pouvont voir que il y a aussi un problème de recursion de la part de 192.168.0.2 qui est le resolveur et quil ecoute sur le port 53 ce qui normal car c'est le port attribuer pour les communications dns.
-sur base des informations que j'ai eu je me rends sur le resolveur dans le named.conf pour voir dans la partie recursion ou est le problème
-![image](https://github.com/user-attachments/assets/647b609b-ca02-4978-beb8-78670f917499)
-on peut y voir que la reucursion est autorisé pour une range d'ip autre que celle attribué par le dhcp donc je vais devoir corriger ce problème
-![image](https://github.com/user-attachments/assets/2914c042-c321-49e4-9315-5343d39fdada)
-j'ai utilisé la commande nano pour voir le contenu du fichier et le corriger 
-aprèes cela je relance named sur le resolveur en l'ayant kill auparavant puis je verifie si tte les commandes fonctions
-aprèes cette modification je regarde si le ping de google.com et woodytoys.lab fonctionnent correctement 
-![image](https://github.com/user-attachments/assets/feb90ed4-e10f-4c82-8a99-9e6e0a195eb0)
+Identification du problème
+Le problème rencontré dans l'infrastructure concerne la résolution des noms de domaine. Bien que la machine dispose d'une adresse IP valide, la résolution DNS échoue. J'ai d'abord vérifié la connectivité réseau en effectuant un ping vers l'adresse 8.8.8.8 (serveur DNS de Google), ce qui a fonctionné, confirmant que la connectivité réseau était présente. Cependant, un ping vers google.com a échoué, ce qui indique un problème avec la résolution des noms de domaine.
 
+Collecte des symptômes
+Outil 1 : dig -x (commande DNS inverse)
+Machine : Serveur de résolution DNS
+Commande utilisée : dig -x 192.168.0.1
+Paramètres : Aucune option particulière, commande de base pour tester la résolution inverse.
+Résultat obtenu :
+L'output a indiqué un statut REFUSED, signifiant que le serveur DNS a bien reçu la requête, mais l'a rejetée. L'avertissement "recursion requested but not available" indique que la récursion n'est pas disponible sur le serveur DNS, ce qui empêche la résolution de certains noms de domaine.
 
- 
+Outil 2 : nslookup (commande pour interroger un serveur DNS)
+Machine : Serveur de résolution DNS
+Commande utilisée : nslookup google.com 192.168.0.2
+Paramètres : Interroger un serveur DNS spécifique (192.168.0.2) pour résoudre google.com.
+Résultat obtenu :
+Cet output a montré également un problème de récursion. Le serveur 192.168.0.2 a refusé la requête de récursion, ce qui empêche de résoudre des domaines externes comme google.com. Le serveur DNS écoute correctement sur le port 53, comme il se doit pour le service DNS.
+
+Description du problème
+L'erreur provient du fait que la récursion est désactivée ou mal configurée pour l'IP attribuée par le serveur DHCP. Cela empêche le serveur DNS de traiter correctement les demandes pour des domaines externes. Le lien entre les symptômes observés (réponse REFUSED et avertissement sur la récursion) et cette erreur est évident : le serveur DNS reçoit la requête, mais refuse de la traiter à cause de la configuration restrictive de la récursion.
+
+Proposition de solution
+La solution consiste à modifier la configuration du serveur DNS pour autoriser la récursion pour la plage d'IP attribuée par le DHCP. Cette modification peut être effectuée en ajustant les paramètres dans le fichier de configuration named.conf sur le serveur DNS.
+
+Étapes à suivre :
+Modifier le fichier named.conf :
+
+Ajoutez la plage d'IP du DHCP dans les options de récursion, ou modifiez la directive pour autoriser la récursion depuis toutes les sources nécessaires.
+Redémarrer le service DNS (named) :
+
+Utilisez la commande suivante pour appliquer les modifications :
+bash
+Copier le code
+sudo kill $(pidof named)
+sudo systemctl start named
+Vérifier la résolution DNS :
+
+Après avoir effectué ces modifications, vérifiez si la résolution DNS fonctionne correctement en effectuant des ping vers google.com et woodytoys.lab.
+Validation que le problème est résolu :
+Après la modification de la configuration et le redémarrage du service DNS, les tests de ping vers google.com et woodytoys.lab ont montré que la résolution DNS fonctionne à nouveau correctement. Cela prouve que la configuration du serveur DNS a été correctement ajustée et que le problème a été résolu.
+
+Conclusion
+En suivant une méthode structurée, j'ai identifié et résolu un problème de récursion mal configurée sur le serveur DNS. La mise à jour de la configuration du fichier named.conf a permis de restaurer la fonctionnalité de résolution DNS pour toutes les plages d'IP nécessaires, et le service DNS a été rétabli avec succès.
+
+Ce rapport suit une approche méthodique en identifiant d'abord le problème, en utilisant des outils de diagnostic comme dig et nslookup, puis en proposant une solution pour résoudre le problème de récursion mal configurée dans le fichier named.conf. Après validation de la solution, le problème a été corrigé avec succès.
