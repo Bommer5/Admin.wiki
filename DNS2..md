@@ -59,7 +59,7 @@ Après analyse, il a été constaté que le serveur SOA n'écoute que sur le loc
 
 ### Netstat sur le SOA
 
-- **Commande utilisée :** `netstat -tuln`
+- **Commande utilisée :** `netstat -ptuln`
 - **Résultat obtenu :** Le serveur SOA écoute uniquement sur **`127.0.0.1`**.
 
 ![Netstat sur le SOA](https://github.com/user-attachments/assets/639e3c08-2a7b-4a2a-bd83-6f73c75ed668)
