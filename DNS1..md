@@ -85,6 +85,3 @@ Après la modification de la configuration et le redémarrage du service DNS, le
 
 En suivant une méthode structurée, j'ai identifié et résolu un problème de récursion mal configurée sur le serveur DNS. La mise à jour de la configuration du fichier **`named.conf`** a permis de restaurer la fonctionnalité de résolution DNS pour toutes les plages d'IP nécessaires, et le service DNS a été rétabli avec succès.
 
----
-
-Ce rapport suit une approche méthodique en identifiant d'abord le problème, en utilisant des outils de diagnostic comme **`dig`** et **`nslookup`**, puis en proposant une solution pour résoudre le problème de récursion mal configurée dans le fichier **`named.conf`**. Après validation de la solution, le problème a été corrigé avec succès.
