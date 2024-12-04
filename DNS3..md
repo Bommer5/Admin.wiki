@@ -1,6 +1,6 @@
 # Rapport de Troubleshooting DNS
 
-## Identification du problème
+## Identification du problème & Ping vers www.woodytoys.lab (échec)
 
 Lors de l'investigation, les commandes **ping** vers **`google.com`** fonctionnent correctement, confirmant que la connectivité réseau externe et la résolution DNS externe sont opérationnelles. Cependant, le **ping** vers **`www.woodytoys.lab`** échoue.
 
@@ -8,11 +8,11 @@ Lors de l'investigation, les commandes **ping** vers **`google.com`** fonctionne
 
 ![Ping google.com](https://github.com/user-attachments/assets/c911c499-070d-4029-bcd2-47727dd8cbf2)
 
-### Ping vers www.woodytoys.lab (échec)
+### De plus, la commande **`dig -x 192.168.0.5`** pour effectuer une recherche inverse échoue également.
 
 ![Ping www.woodytoys.lab](https://github.com/user-attachments/assets/1465e47a-3b07-44bb-bade-04aa0ca6a443)
 
-De plus, la commande **`dig -x 192.168.0.5`** pour effectuer une recherche inverse échoue également.
+
 
 ---
 
