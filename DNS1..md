@@ -1,10 +1,12 @@
-Rapport de Troubleshooting DNS
-Identification du problème
-Le problème rencontré dans l'infrastructure concerne la résolution des noms de domaine. Bien que la machine dispose d'une adresse IP valide, la résolution DNS échoue. J'ai d'abord vérifié la connectivité réseau en effectuant un ping vers l'adresse 8.8.8.8 (serveur DNS de Google), ce qui a fonctionné, confirmant que la connectivité réseau était présente. Cependant, un ping vers google.com a échoué, ce qui indique un problème avec la résolution des noms de domaine.
+# Rapport de Troubleshooting DNS
 
-Ping vers 8.8.8.8 (fonctionne)
-bash
-Copier le code
+## Identification du problème
+
+Le problème rencontré dans l'infrastructure concerne la résolution des noms de domaine. Bien que la machine dispose d'une adresse IP valide, la résolution DNS échoue. J'ai d'abord vérifié la connectivité réseau en effectuant un **ping** vers l'adresse **`8.8.8.8`** (serveur DNS de Google), ce qui a fonctionné, confirmant que la connectivité réseau était présente. Cependant, un **ping** vers **`google.com`** a échoué, ce qui indique un problème avec la résolution des noms de domaine.
+
+### Ping vers 8.8.8.8 (fonctionne)
+
+```bash
 ![Ping vers 8.8.8.8](https://github.com/user-attachments/assets/35dd7882-3a94-43f4-9004-0245b4a8a24f)
 Ping vers google.com (échec)
 bash
@@ -67,8 +69,18 @@ En suivant une méthode structurée, j'ai identifié et résolu un problème de 
 
 Ce rapport suit une approche méthodique en identifiant d'abord le problème, en utilisant des outils de diagnostic comme dig et nslookup, puis en proposant une solution pour résoudre le problème de récursion mal configurée dans le fichier named.conf. Après validation de la solution, le problème a été corrigé avec succès.
 
-Ce format Markdown est idéal pour GitHub, permettant d'afficher les images directement dans le rapport.
+markdown
+Copier le code
 
+### Points clés de la mise en forme :
+
+1. **Titres principaux** : Utilisation de `#` pour les titres principaux, comme "Rapport de Troubleshooting DNS".
+2. **Sous-titres** : Utilisation de `##` pour les sous-titres, comme "Identification du problème", "Collecte des symptômes", etc.
+3. **Sous-sections spécifiques** : Utilisation de `###` pour les titres des sections détaillées, comme "Ping vers 8.8.8.8" ou "Outil 1 : dig -x".
+4. **Balises de code pour les commandes et les résultats** : Utilisation de ```bash ... ``` pour encadrer les commandes et résultats dans un format lisible.
+5. **Captures d'écran avec des liens d'image** : Utilisation de `![Texte alternatif](URL)` pour insérer les images depuis des liens directs.
+
+Cette version est prête pour être utilisée sur une plateforme GitHub avec une présentation claire et hiérarchisée.
 
 
 
