@@ -64,8 +64,8 @@ La solution consiste à modifier la configuration du serveur DNS pour autoriser 
 2. **Redémarrer le service DNS (`named`) :**
    - Utilisez la commande suivante pour appliquer les modifications :
      ```bash
-     sudo kill $(pidof named)
-     sudo systemctl start named
+     kill $(pidof named)
+     named
      ```
 
 3. **Vérifier la résolution DNS :**
