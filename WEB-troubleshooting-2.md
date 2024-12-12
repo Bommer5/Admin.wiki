@@ -20,6 +20,9 @@ Ma première hypothèse est que le chemin du fichier **HTML** est mal configuré
 
 ### Vérification du Virtual Host avec **`apache2ctl -S`**
 
+Je constate sur la trace wireshark que la page 404 est trouvée quand même ce qui signifie que c'est juste le mauvais fichier qui est utilisé pour index 
+![image](https://github.com/user-attachments/assets/d7e072a4-13b7-4be4-8a74-b6ba79f207cf)
+
 Je lance la commande **`apache2ctl -S`** pour obtenir des informations sur les virtual hosts configurés et déterminer comment accéder au fichier de configuration.
 
 ![Commande apache2ctl -S](https://github.com/user-attachments/assets/fad95390-e23a-4176-91e2-1c28a9ba74b3)
