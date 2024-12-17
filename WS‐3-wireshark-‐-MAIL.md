@@ -108,7 +108,7 @@ Conclusion
 
 Cet échange montre le processus complet d'envoi d'un e-mail depuis une adresse user1@example.com vers user2@example.com. Toutes les étapes SMTP (EHLO, AUTH, MAIL FROM, RCPT TO, DATA, QUIT) sont respectées, et le message a été accepté avec succès.
 
-# Échange de mail via le protocole POP3
+# Réception de mail via le protocole POP3
 ![image](https://github.com/user-attachments/assets/6ca25cda-bd39-4a5e-a503-50871e3cba61)
 ## 1. Initialisation de la session POP3
 Le client (128.241.194.229) envoie une requête pour se connecter au serveur POP3 (67.161.34.229) sur le port 110.
