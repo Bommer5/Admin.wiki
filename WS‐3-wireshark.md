@@ -29,3 +29,38 @@ Le corps de la requête ou de la réponse contient les données réelles transmi
 Par exemple, dans la réponse, le corps contient du texte HTML.
 
 
+
+# Analyse de la trace réseau HTTP2
+![image](https://github.com/user-attachments/assets/172d0d56-86c5-463c-86fe-907621ef32c7)
+
+## Comparaison avec le protocole HTTP classique
+
+L'image montre une capture de trafic réseau utilisant le protocole HTTP2, qui est la version améliorée et plus performante du protocole HTTP traditionnel. Pour comparer les deux, il faut noter les principales différences observées :
+
+### Éléments de l'échange HTTP2
+
+- **Utilisation du protocole HTTP2 au lieu d'HTTP 1.1 classique**  
+- **Présence de trames HTTP2** avec des en-têtes spécifiques au protocole (HEADERS, DATA, etc.)  
+- **Transmission de données binaires** comme une image PNG décodée dans la trace  
+
+### Différences par rapport à HTTP 1.1
+
+- **HTTP2 est une refonte complète du protocole HTTP**, visant à réduire la latence et à améliorer les performances.  
+- Introduction de nouvelles fonctionnalités, comme :  
+  - Le multiplexage des requêtes  
+  - La compression des en-têtes  
+  - La priorisation du trafic  
+- **Structure des paquets et mécanismes de communication** significativement différents d'HTTP 1.1.  
+
+## Point de vue théorique vs pratique
+
+- **D'un point de vue théorique**, HTTP2 apporte de nombreuses améliorations architecturales par rapport à la version précédente.  
+- **En pratique**, cette trace montre les détails concrets de la façon dont ces améliorations se traduisent dans les échanges réseau :  
+  - Trames HTTP2  
+  - Transfert de données binaires  
+
+## Conclusion
+
+En résumé, cette trace illustre clairement les différences clés entre HTTP 1.1 et HTTP2, tant sur le plan conceptuel que dans l'observation des communications réseau. L'analyse de ce type de capture est très instructive pour comprendre l'évolution du protocole HTTP.
+
+
