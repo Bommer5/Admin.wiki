@@ -1,7 +1,4 @@
 # Échange HTTP 1.1
-
-L'image 2 montre une capture réseau avec plusieurs requêtes et réponses HTTP. Examinons les éléments clés d'un échange HTTP 1.1 :
-
 ## Requête
 
 Le client (source) envoie une requête au serveur (destination).  
