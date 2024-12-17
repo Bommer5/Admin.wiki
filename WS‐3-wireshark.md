@@ -1,4 +1,6 @@
 # Échange HTTP 1.1
+![image](https://github.com/user-attachments/assets/ce041d57-b63f-41d3-a46a-6c7795a0f933)
+
 ## Requête
 
 Le client (source) envoie une requête au serveur (destination).  
