@@ -1,5 +1,6 @@
 L'image montre les différentes étapes d’un échange de mail via le protocole SMTP (Simple Mail Transfer Protocol). Voici un détail étape par étape des interactions entre l’expéditeur et le serveur de messagerie :
 
+![image](https://github.com/user-attachments/assets/33186080-eebc-458b-b649-04f64bb212a4)
 
 ---
 
